@@ -1,0 +1,138 @@
+:root {
+  --bg: #f4f6f9;
+  --app-bg: #ffffff;
+  --text-color: #333;
+  --input-bg: #fff;
+  --input-border: #ccc;
+  --post-bg: #f9f9ff;
+  --post-border: #667eea;
+  --btn-bg: linear-gradient(to right, #667eea, #764ba2);
+  --btn-hover: rgba(102, 126, 234, 0.4);
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+body.dark {
+  --bg: #1e1e2f;
+  --app-bg: #2a2a3d;
+  --text-color: #f0f0f0;
+  --input-bg: #3a3a4f;
+  --input-border: #555;
+  --post-bg: #33334d;
+  --post-border: #8884ff;
+  --btn-bg: linear-gradient(to right, #4a4aff, #9f68ff);
+  --btn-hover: rgba(144, 104, 255, 0.4);
+  --shadow: rgba(0, 0, 0, 0.6);
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.4s ease;
+  display: flex;
+  justify-content: center;
+  padding-top: 60px;
+  min-height: 100vh;
+}
+
+/* App container */
+#app {
+  background: var(--app-bg);
+  color: var(--text-color);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px var(--shadow);
+  max-width: 700px;
+  width: 100%;
+  animation: slideUp 0.7s ease-out;
+}
+
+/* Inputs & textarea */
+input, textarea {
+  width: 95%;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 16px;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+  outline: none;
+}
+
+/* Buttons */
+button {
+  background: var(--btn-bg);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px var(--btn-hover);
+}
+
+/* Dashboard */
+#dashboard {
+  margin-top: 30px;
+}
+
+#current-user {
+  color: #764ba2;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Post card */
+.post {
+  background: var(--post-bg);
+  border-left: 5px solid var(--post-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+  padding: 20px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+.post h4 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.post p {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.post small {
+  color: #999;
+  font-size: 13px;
+}
+
+#error-msg {
+  color: #ff4d4f;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}

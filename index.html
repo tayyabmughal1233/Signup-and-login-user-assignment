@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Blog App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <!-- Signup Form -->
+    <div id="signup-section">
+      <h2>Signup</h2>
+      <input type="text" id="signup-username" placeholder="Username" />
+      <input type="password" id="signup-password" placeholder="Password" />
+      <button onclick="signup()">Sign Up</button>
+    </div>
+<!-- Theme Toggle -->
+<div style="text-align: right; margin-bottom: 20px;">
+  <button onclick="toggleDarkMode()" id="theme-toggle">🌙 Dark Mode</button>
+</div>
+
+    <!-- Login Form -->
+    <div id="login-section">
+      <h2>Login</h2>
+      <input type="text" id="login-username" placeholder="Username" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button onclick="login()">Log In</button>
+    </div>
+
+    <!-- Blog Dashboard -->
+    <div id="dashboard" style="display:none;">
+      <h2>Welcome, <span id="current-user"></span></h2>
+      <button onclick="logout()">Logout</button>
+
+      <!-- Post Form -->
+      <h3>Create a New Post</h3>
+      <input type="text" id="post-title" placeholder="Post Title" />
+      <textarea id="post-content" placeholder="Post Content"></textarea>
+      <button onclick="addPost()">Add Post</button>
+
+      <!-- Post List -->
+      <h3>Your Posts</h3>
+      <div id="post-list"></div>
+    </div>
+
+    <p id="error-msg" style="color:red;"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
